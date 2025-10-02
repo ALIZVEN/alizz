@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <title>ALIZ</title>
+  <style>
+    :root{
+      --bg:#f7f7f8; --card:#ffffff; --accent:#0d6efd; --muted:#6b7280;
+      --gap:16px; --radius:12px;
+      font-family: "Montserrat", sans-serif;
+    }
+    body{margin:0;background:var(--bg);color:#111}
+    header{background:rgb(255, 255, 255);padding:12px 24px;border-bottom:1px solid #eee}
+    .header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* título a la izq, logo a la der */
+}
+
+/* Logo */
+.logo-link img {
+  height: 50px;        /* tamaño del logo */
+  width: auto;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.logo-link img:hover {
+  transform: scale(1.1); /* efecto al pasar el mouse */
+}
+  .header-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: #000;
+  text-align: center;
+  flex: 1;
+}
+   
+/* Dropdown */
+.dropdown {
+  position: relative;
+  font-size: 14px;
+}
+.dropdown-btn {
+  background: #ffffff;
+  color: #000000;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.dropdown-list {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  list-style: none;
+  padding: 0;
+  margin: 5px 0 0;
+  width: 150px;
+  z-index: 100;
+}
+.dropdown-list li {
+  padding: 10px;
+  cursor: pointer;
+}
+.dropdown-list li:hover {
+  background: #f5f5f5;
+}
+
+/* Mostrar lista activa */
+.dropdown.open .dropdown-list {
+  display: block;
+}
+
+    @keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+
+    /* grid */
+    .grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 4 columnas en escritorio */
+  gap: 24px;              /* 🔥 más espacio entre tarjetas */
+  margin: 30px auto;      /* espacio arriba/abajo y centrado */
+  max-width: 1400px;      /* ancho máximo del grid */
+  padding: 0 20px;        /* espacio a los lados */
+}
+    .card{background:var(--card);border-radius:12px;box-shadow:0 6px 18px rgba(13,13,13,0.06);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .25s ease}
+    .card:hover{transform:scale(1.05)}
+    .media{position:relative;height:220px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .media img{max-width:100%;max-height:100%;object-fit:cover;transition:transform .3s ease}
+    .card:hover .media img{transform:scale(1.1)}
+    .card-body{padding:12px}
+    .title{font-weight:600;margin:0 0 6px 0}
+    .meta{color:var(--muted);font-size:13px}
+     
+    /* Tarjeta para modelo: ocupa todo el recuadro sin texto */
+.card-full {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(13,13,13,0.06);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .25s ease;
+  display: flex;
+}
+.card-full:hover { transform: scale(1.05); }
+.card-full .media {
+  width: 100%;
+  height: 320px; /* más grande que los lentes */
+}
+.card-full img, 
+.card-full video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+    /* responsive */
+    @media (max-width:640px){
+      .media{height:180px}
+  
+    .header-text {
+    display: none; /* ocultamos el texto del centro */
+  }
+
+  .header-container {
+    justify-content: space-between; /* logo izq + filtro der */
+  }
+
+  .logo-link img {
+    height: 35px; /* un poco más pequeño en móvil */
+  }
+
+  .dropdown-btn {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .grid{
+    grid-template-columns: repeat(2, 1fr); /* 2 columnas */
+  }}
+  
+
+  </style>
+</head>
+<body>
+  <header>
+       <div class="header-container">
+    <!-- Logo izquierda -->
+    <a href="pr.html" class="logo-link">
+      <img src="imagenes/LOGOBLANCO.jpeg" alt="logo aliz.ven">
+    </a>
+
+    <!-- Texto centro -->
+    <div class="header-text">
+      Todos nuestros diseños se pueden formular
+    </div>
+
+    <!-- Filtro derecha -->
+    <div class="dropdown" id="dropdown">
+      <div class="dropdown-btn" id="dropdownBtn">Colección: Todas ▾</div>
+      <ul class="dropdown-list">
+        <li data-value="all">Todas</li>
+        <li data-value="retro">Retro</li>
+        <li data-value="classic">Classic</li>
+        <li data-value="sport">Sport</li>
+      </ul>
+    </div>
+  </div>
+  </header>
+
+  <main class="wrap">
+    <p style="color:white"></p>
+
+    <section class="grid" id="products">
+      <article class="card" data-collection="retro" onclick="location.href='img.html'">
+        <div class="media">
+          <img src="imagenes/CLASICO.jpeg" data-alt="imagenes/CLASICO-1.jpeg" alt="clasico">
+        </div>
+        <div class="card-body">
+          <h3 class="title">CLASICO</h3>
+          <div class="meta">Colección: Retro • $45</div>
+        </div>
+      </article>
+
+      <article class="card" data-collection="" onclick="location.href='xd.html'">
+        <div class="media">
+          <img src="imagenes/AMARA.jpeg" data-alt="imagenes/AMARA2.png" alt="Classic 1">
+        </div>
+        <div class="card-body">
+          <h3 class="title">AMARA</h3>
+          <div class="meta">Colección: Classic • $60</div>
+        </div>
+      </article>
+
+      <article class="card" data-collection="sport" onclick="location.href='RIVER.html'">
+        <div class="media">
+          <img src="imagenes/RIVER.jpeg" data-alt="imagenes/RIVER1.jpeg" alt="Sport 1">
+        </div>
+        <div class="card-body">
+          <h3 class="title">RIVER</h3>
+          <div class="meta">Colección: Sport • $75</div>
+        </div>
+      </article>
+      <article class="card" data-collection="sport" onclick="location.href='GALA.html'">
+        <div class="media">
+          <img src="imagenes/GALA.png" data-alt="imagenes/GALA1.png" alt="Sport 1">
+        </div>
+        <div class="card-body">
+          <h3 class="title">GALA</h3>
+          <div class="meta">Colección: Sport • $75</div>
+        </div>
+      </article>
+
+ <!-- 🔥 Nuevo bloque de modelo en imagen -->
+<article class="card-full">
+  <div class="media">
+    <img src="imagenes/ANDREINA.jpeg" alt="Modelo usando lentes">
+  </div>
+</article>
+     <article class="card-full">
+  <div class="media">
+    <video controls autoplay muted loop style="width:100%;height:100%;object-fit:cover;">
+      <source src="imagenes/video-carro.mp4" type="video/mp4">
+      Tu navegador no soporta video.
+    </video>
+  </div>
+</article>
+<article class="card" data-collection="sport" onclick="location.href='producto-sport.html'">
+        <div class="media">
+          <img src="imagenes/DORIAN.jpeg" data-alt="imagenes/DORIAN1.jpeg" alt="Sport 1">
+        </div>
+        <div class="card-body">
+          <h3 class="title">DORIAN</h3>
+          <div class="meta">Colección: Sport • $75</div>
+        </div>
+      </article>
+      <article class="card" data-collection="sport" onclick="location.href='producto-sport.html'">
+        <div class="media">
+          <img src="imagenes/SAGE.jpeg" data-alt="imagenes/SAGE1.jpeg" alt="Sport 1">
+        </div>
+        <div class="card-body">
+          <h3 class="title">SAGE</h3>
+          <div class="meta">Colección: Sport • $75</div>
+        </div>
+      </article>
+      <article class="card" data-collection="sport" onclick="location.href='producto-sport.html'">
+        <div class="media">
+          <img src="imagenes/SPACES.jpeg" data-alt="imagenes/SPACES1.jpeg" alt="Sport 1">
+        </div>
+        <div class="card-body">
+          <h3 class="title">SPACES</h3>
+          <div class="meta">Colección: Sport • $75</div>
+        </div>
+      </article>
+      <article class="card" data-collection="sport" onclick="location.href='producto-sport.html'">
+        <div class="media">
+          <img src="imagenes/F.jpeg" data-alt="imagenes/F1.jpeg" alt="Sport 1">
+        </div>
+        <div class="card-body">
+          <h3 class="title">Sport Pro</h3>
+          <div class="meta">Colección: Sport • $75</div>
+        </div>
+      </article>
+       <article class="card" data-collection="sport" onclick="location.href='producto-sport.html'">
+        <div class="media">
+          <img src="imagenes/ONYX.jpeg" data-alt="imagenes/ONYX1.jpeg" alt="Sport 1">
+        </div>
+        <div class="card-body">
+          <h3 class="title">ONYX</h3>
+          <div class="meta">Colección: Sport • $75</div>
+        </div>
+      </article>
+       <article class="card" data-collection="sport" onclick="location.href='producto-sport.html'">
+        <div class="media">
+          <img src="imagenes/SASHA.jpeg" data-alt="imagenes/SASHA1.jpeg" alt="Sport 1">
+        </div>
+        <div class="card-body">
+          <h3 class="title">SASHA</h3>
+          <div class="meta">Colección: Sport • $75</div>
+        </div>
+      </article>
+       <article class="card" data-collection="sport" onclick="location.href='producto-sport.html'">
+        <div class="media">
+          <img src="imagenes/K.jpeg" data-alt="imagenes/K1.jpeg" alt="Sport 1">
+        </div>
+        <div class="card-body">
+          <h3 class="title">Sport Pro</h3>
+          <div class="meta">Colección: Sport • $75</div>
+        </div>
+      </article>
+       <article class="card" data-collection="sport" onclick="location.href='producto-sport.html'">
+        <div class="media">
+          <img src="imagenes/RED.png" data-alt="imagenes/RED1.png" alt="Sport 1">
+        </div>
+        <div class="card-body">
+          <h3 class="title">Sport Pro</h3>
+          <div class="meta">Colección: Sport • $75</div>
+        </div>
+      </article>
+ <!-- 🔥 Nuevo bloque de modelo en imagen -->
+<article class="card-full">
+  <div class="media">
+    <img src="imagenes/robert-playa.jpeg" alt="Modelo usando lentes">
+  </div>
+</article>
+  <article class="card-full">
+  <div class="media">
+    <video controls autoplay muted loop style="width:100%;height:100%;object-fit:cover;">
+      <source src="imagenes/CAFE-VIDEO.mp4" type="video/mp4">
+      Tu navegador no soporta video.
+    </video>
+  </div>
+</article>
+
+  <script>
+    // --- Dropdown functionality ---
+    const dropdown = document.getElementById('dropdown');
+    const dropdownBtn = document.getElementById('dropdownBtn');
+    const listItems = dropdown.querySelectorAll('.dropdown-list li');
+
+    dropdownBtn.addEventListener('click',()=>{
+      dropdown.classList.toggle('open');
+    });
+
+    listItems.forEach(li=>{
+      li.addEventListener('click',()=>{
+        const val = li.dataset.value;
+        dropdownBtn.textContent = 'Colección: ' + li.textContent + ' ▾';
+        dropdown.classList.remove('open');
+        filterCollection(val);
+      });
+    });
+
+    document.addEventListener('click',e=>{
+      if(!dropdown.contains(e.target)) dropdown.classList.remove('open');
+    });
+
+    function filterCollection(val){
+      document.querySelectorAll('#products .card').forEach(card=>{
+        if(val==='all' || card.dataset.collection === val) card.style.display = '';
+        else card.style.display = 'none';
+      });
+    }
+
+    // --- Hover swap image ---
+    document.querySelectorAll('.card .media img').forEach(img=>{
+      const altSrc = img.getAttribute('data-alt');
+      if(!altSrc) return;
+      img.addEventListener('mouseenter',()=>{
+        img.dataset.original = img.src;
+        img.src = altSrc;
+      });
+      img.addEventListener('mouseleave',()=>{
+        if(img.dataset.original) img.src = img.dataset.original;
+      });
+    });
+  </script>
+</body>
+</html>
